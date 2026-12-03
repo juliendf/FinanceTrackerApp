@@ -10,7 +10,8 @@
     <!--
       Theme is resolved BEFORE first paint, exactly as FinanceTracker's
       base.html does it: applying it after mount flashes white on every dark
-      page load. Stored preference is 'light' | 'dark' | 'auto'.
+      page load. Stored preference is 'light' | 'dark' | 'auto'; with nothing
+      stored the app follows the system, which is also the seeded default.
     -->
     <script>
       (function () {
@@ -39,6 +40,13 @@
         root.setAttribute("data-theme", resolved);
         root.setAttribute("data-bs-theme", resolved);
         root.style.colorScheme = resolved;
+
+        // `applyTheme` keeps this in step afterwards; the first paint needs it
+        // too, or a system-dark launch shows a light title bar hint.
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) {
+          meta.setAttribute("content", resolved === "dark" ? "#0b0e12" : "#ffffff");
+        }
 
         window.__themePreference = preference;
         window.__themeResolved = resolved;

@@ -18,7 +18,12 @@ export const DEFAULT_SETTINGS: Record<string, SettingValue> = {
   items_per_page: "20",
   date_format: "%Y-%m-%d",
   llm_timeout: "120",
-  theme: "light",
+  /**
+   * Follow the OS appearance. The shipped default for a fresh install: light is
+   * wrong on a Mac in dark mode, dark is wrong on one in light mode, and the app
+   * already re-applies on every system change (`watchSystemTheme`).
+   */
+  theme: "auto",
   enable_animations: true,
   /**
    * Deliberate opt-in. Chat stays off until the user turns it on here, because

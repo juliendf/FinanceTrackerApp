@@ -34,11 +34,16 @@ export function resolveTheme(preference: ThemePreference): ThemeName {
 }
 
 export function readPreference(): ThemePreference {
-  return window.__themePreference ?? "auto";
+  // `index.html` sets this before first paint; the DOM attribute covers a
+  // module loaded without it (the component tests), where the two must not
+  // disagree about which theme is on screen.
+  const painted = document.documentElement.getAttribute("data-theme") as ThemePreference | null;
+  return window.__themePreference ?? painted ?? "auto";
 }
 
 export function currentTheme(): ThemeName {
-  return (document.documentElement.getAttribute("data-theme") as ThemeName) ?? "light";
+  const painted = document.documentElement.getAttribute("data-theme") as ThemeName | null;
+  return painted ?? resolveTheme(readPreference());
 }
 
 export function applyTheme(preference: ThemePreference): ThemeName {

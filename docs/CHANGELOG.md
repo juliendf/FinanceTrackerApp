@@ -4,6 +4,21 @@ Every build is ad-hoc signed and not notarised. Version numbers are bumped in
 `package.json`, `src-tauri/Cargo.toml` and `src-tauri/tauri.conf.json`
 together.
 
+## Unreleased
+
+- **A fresh install follows the system appearance.** The seeded `theme` setting
+  is `auto` instead of `light`, and `index.html` resolves the system theme before
+  first paint, so a dark Mac no longer opens a white app. The toolbar toggle still
+  cycles light, dark and auto. Existing installs keep the theme they already
+  stored: one whose stored theme differs from the system may show the system
+  theme for a moment on the first launch after upgrading — about a quarter of a
+  second, until the setting loads — because the inline script cannot read the
+  database. After that launch the preference is mirrored to `localStorage` and
+  the moment is gone.
+- **`readPreference` and `currentTheme` agree on what is painted.** Both read the
+  `data-theme` attribute as their fallback instead of two different hardcoded
+  themes.
+
 ## 0.7.2
 
 **Security**
